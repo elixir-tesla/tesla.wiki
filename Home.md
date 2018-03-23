@@ -83,6 +83,7 @@ defmodule MyAPI.Middleware.UrlBuilder do
 
   @behaviour Tesla.Middleware
 
+  @impl Tesla.Middleware
   def call(env, next, _) do
     url = build_url(env.url, env.opts[:params])
     opts = Keyword.merge(env.opts, url: env.url)
@@ -96,6 +97,55 @@ defmodule MyAPI.Middleware.UrlBuilder do
     Enum.reduce(params, url, fn {k, v}, u ->
       String.replace(u, ":#{k}", to_string(v))
     end)
+  end
+end
+```
+
+### Decode As
+
+Decode response as a struct.
+
+Usage:
+
+```elixir
+defmodule MyAPI do
+  use Tesla
+
+  plug Tesla.Middleware.BaseUrl, "http://example.com"
+
+  plug MyAPI.Middleware.DecodeJsonAs
+
+  def get_user(user_id) do
+    get("/user/#{user_id}", opts: [decode_as: %User{}])
+  end
+end
+```
+
+Middleware
+
+```elixir
+defmodule MyApp.Middleware.DecodeJsonAs do
+  @moduledoc """
+  Decodes JSON response conveniently
+  """
+
+  alias Tesla.Env
+
+  @behaviour Tesla.Middleware
+
+  @impl Tesla.Middleware
+  def call(env, next, _) do
+    decode(Tesla.run(env, next), env.opts[:decode_as])
+  end
+
+  defp decode({:ok, %Env{status: status, body: body}}, as) when status in 200..299 do
+    case body do
+      "" ->
+        {:ok, nil}
+
+      body ->
+        Poison.decode(body, as: as)
+    end
   end
 end
 ```
