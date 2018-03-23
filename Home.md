@@ -149,6 +149,14 @@ defmodule MyApp.Middleware.DecodeJsonAs do
   end
 
   defp decode({:ok, %Env{body: ""} = env}, _), do: {:error, %Env{env | body: %{}}}
+
+  defp decode({:ok, %Env{body: body} = env}, _) do
+    with {:ok, body} <- Poison.decode(body) do
+      {:error, %Env{env | body: body}}
+    end
+  end
+
+  defp decode(error, _), do: error
 end
 ```
 
