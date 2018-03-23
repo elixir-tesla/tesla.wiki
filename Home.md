@@ -116,7 +116,7 @@ defmodule MyAPI do
   plug MyAPI.Middleware.DecodeJsonAs
 
   def get_user(user_id) do
-    get("/user/#{user_id}", opts: [decode_as: %User{}])
+    get("/user/" <> user_id, opts: [decode_as: %User{}])
   end
 end
 ```
