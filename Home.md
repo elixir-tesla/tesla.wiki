@@ -121,7 +121,7 @@ defmodule MyAPI do
 end
 ```
 
-Middleware
+Middleware:
 
 ```elixir
 defmodule MyApp.Middleware.DecodeJsonAs do
