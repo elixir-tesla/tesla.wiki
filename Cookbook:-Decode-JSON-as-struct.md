@@ -35,8 +35,9 @@ defmodule MyApp.Middleware.DecodeJsonAs do
 
   defp decode(error, _), do: error
 end
+```
 
-
+```ex
 defmodule MyAPI do
   use Tesla
 
