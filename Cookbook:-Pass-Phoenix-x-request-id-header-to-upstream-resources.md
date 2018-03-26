@@ -1,4 +1,4 @@
-[@timbuchwaldt](http://github.com/timbuchwaldt)
+by [@timbuchwaldt](http://github.com/timbuchwaldt)
 
 ```ex
 defmodule MyAPI do
