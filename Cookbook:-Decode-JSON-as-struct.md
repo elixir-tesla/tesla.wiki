@@ -2,6 +2,8 @@ by [@nicolasgarnil](https://github.com/nicolasgarnil)
 
 ```ex
 defmodule MyApp.Middleware.DecodeJsonAs do
+  # requires tesla >= 1.0.0
+
   @moduledoc """
   Decodes JSON response conveniently
   """
