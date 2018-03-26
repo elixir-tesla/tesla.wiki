@@ -26,8 +26,9 @@ defmodule MyAPI.Middleware.UrlBuilder do
     end)
   end
 end
+```
 
-
+```ex
 defmodule MyAPI do
   use Tesla
 
