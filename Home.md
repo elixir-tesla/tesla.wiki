@@ -8,3 +8,5 @@
 - [[Cookbook: URL templates]]
 - [[Cookbook: Decode JSON as struct]]
 - [[Cookbook: Appsignal instrumentation]]
+- [[Cookbook: Simple file based cache]] (0.x)
+- [[Cookbook: Autopaginate using "Link" header]] (0.x)
