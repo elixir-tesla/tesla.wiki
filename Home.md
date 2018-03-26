@@ -10,3 +10,4 @@
 - [[Cookbook: Appsignal instrumentation]]
 - [[Cookbook: Simple file based cache]] (0.x)
 - [[Cookbook: Autopaginate using "Link" header]] (0.x)
+- [[Cookbook: Testing requests]]
