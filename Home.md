@@ -11,3 +11,4 @@
 - [[Cookbook: Simple file based cache]] (0.x)
 - [[Cookbook: Autopaginate using "Link" header]] (0.x)
 - [[Cookbook: Testing requests]]
+- [[Cookbook: Record & reply requests (tape, vcr)]]
