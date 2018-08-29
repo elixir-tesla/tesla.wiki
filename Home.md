@@ -12,3 +12,4 @@
 - [[Cookbook: Autopaginate using "Link" header]] (0.x)
 - [[Cookbook: Testing requests]]
 - [[Cookbook: Record and reply requests (tape, vcr)]]
+- [[Cookbook: Prometheus integration]]
