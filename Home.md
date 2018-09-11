@@ -13,3 +13,4 @@
 - [[Cookbook: Testing requests]]
 - [[Cookbook: Record and reply requests (tape, vcr)]]
 - [[Cookbook: Prometheus integration]]
+- [[Cookbook: Static response adapter]]
