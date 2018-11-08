@@ -7,7 +7,7 @@ defmodule ApiTest do
   setup do                     
     Tesla.Mock.mock fn             
       %{method: :get} = env ->     
-        send self(), env # send request env to self
+        send self(), {:this_is_request, env} # send request env to self
         %Tesla.Env{}                         
     end          
 
@@ -17,7 +17,7 @@ defmodule ApiTest do
   test "issue some request here" do                   
     Api.some_call()
 
-    assert_receive %{url: "/some"}
+    assert_receive {:this_is_request, %{url: "/some"}}
   end            
 end
 ```
