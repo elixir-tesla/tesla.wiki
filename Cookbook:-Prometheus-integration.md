@@ -25,29 +25,29 @@ defmodule Tesla.Middleware.Prometheus do
 
 
   Metrics:
-    - tesla_request_duration_seconds{host,status}
+    - tesla_request_duration_milliseconds{host,status}
   """
 
   @buckets [
-    0.001,
-    0.002,
-    0.004,
-    0.008,
-    0.016,
-    0.032,
-    0.064,
-    0.128,
-    0.256,
-    0.512,
-    1.024,
-    2.048,
-    4.096
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
   ]
 
   def setup do
     :prometheus_histogram.declare(
-      name: :tesla_request_duration_seconds,
-      help: "Time spent executing the request",
+      name: :tesla_request_duration_milliseconds,
+      help: "Time spent executing the request in milliseconds",
       labels: [:host, :status],
       buckets: @buckets
     )
@@ -57,13 +57,14 @@ defmodule Tesla.Middleware.Prometheus do
     start = System.monotonic_time()
     response = Tesla.run(env, next)
     stop = System.monotonic_time()
+    time_ms = System.convert_time_unit(stop - start, :native, :millisecond)
 
     labels = [
       URI.parse(env.url).host,
       status(response)
     ]
 
-    :prometheus_histogram.observe(:tesla_request_duration_seconds, labels, stop - start)
+    :prometheus_histogram.observe(:tesla_request_duration_milliseconds, labels, time_ms)
 
     response
   end
