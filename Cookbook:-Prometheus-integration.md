@@ -1,3 +1,8 @@
+Because [prometheus.erl](https://github.com/deadtrickster/prometheus.erl) requires declaring metrics before using them you need to call `Tesla.Middleware.Prometheus.setup()` before your application starts.
+
+Requires `{:prometheus, "~> 4.0"}` dependency.
+
+```elixir
 defmodule Tesla.Middleware.Prometheus do
   @moduledoc """
   Prometheus metrics
@@ -66,3 +71,4 @@ defmodule Tesla.Middleware.Prometheus do
   defp status({:ok, %{status: status}}), do: status
   defp status(_error), do: "error"
 end
+```
