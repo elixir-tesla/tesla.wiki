@@ -33,17 +33,29 @@ defmodule Tesla.Adapter.Tape do
     [
       key_method(env.method),
       key_url(env.url, env.query),
+      key_headers(env.headers),
       key_body(env.body)
     ]
     |> Enum.filter(& &1)
     |> Enum.join("_")
   end
 
+  defp hash(string), do: Base.encode16(:crypto.hash(:md5, string))
+
+  defp stringify(a) when not is_bitstring(a), do: a.__struct__.to_string(a)
+  defp stringify(a), do: a
+
+  defp key_headers(headers) do
+    headers
+    |> Enum.map(fn {a, b} -> a <> stringify(b) end)
+    |> Enum.join()
+    |> encrypt()
+  end
   defp key_method(method), do: String.upcase(to_string(method))
   defp key_url(url, query), do: String.replace(Tesla.build_url(url, query), ~r/[^a-z0-9]+/i, "_")
   defp key_body(nil), do: nil
   defp key_body(""), do: nil
-  defp key_body(body), do: Base.encode16(:crypto.hash(:md5, body))
+  defp key_body(body), do: hash(body)
 
   defp read(file) do
     case File.read(file) do
