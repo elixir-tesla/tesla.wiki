@@ -1,3 +1,10 @@
+**UPDATE**: You can now use the built-in [`PathParams` middleware](https://github.com/teamon/tesla/blob/master/lib/tesla/middleware/path_params.ex)
+
+(old version below)
+
+---
+
+
 by [@nicolasgarnil](https://github.com/nicolasgarnil)
 
 Sometimes you may want to keep the URL as template with parameters placeholders to report it (think metrics) and later replace it with real params.
