@@ -1,4 +1,4 @@
-# Tesla.Phoenix.Ecto.SQL.Sandbox
+# TeslaSQLSandboxMiddleware
 
 The following Tesla middleware allows to run asynchronous, transactional tests on an API endpoint for applications using Ecto's `SQL.Sandbox`.
 
