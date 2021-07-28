@@ -17,7 +17,7 @@ The following Tesla middleware allows to run asynchronous, transactional tests o
   - To overcome this "limitation", one can make a separate process "join" a sandboxed connection. It can explicitly request shared ownership from Ecto's sandbox, given it knows the `pid` (and some other metadata) of the process that originally initiated the transaction (i.e., the test process).
 * Sharing this information is often quite tricky, depending on the structure of the code involved. The [`Phoenix.Ecto.SQL.Sandbox`](https://hexdocs.pm/phoenix_ecto/Phoenix.Ecto.SQL.Sandbox.html) plug from the `phoenix_ecto` package solves this problem quite neatly for Phoenix' endpoints: It tries to extract the sandbox metadata from an HTTP header -- defaulting to the `user-agent` -- and requests shared ownership for the process handling the HTTP request. Any test process exercising the given endpoint can use the HTTP header to store its sandbox information and thus extend its sandbox to the request process.
   - Some libraries (e.g. [wallaby](https://github.com/elixir-wallaby/wallaby)) have built-in logic to store the sandbox metadata in the `user-agent` field.
-  - This plug provides this functionality as a Tesla middleware.
+  - The code below provides this functionality as a Tesla middleware.
 
 ## How to use
 
