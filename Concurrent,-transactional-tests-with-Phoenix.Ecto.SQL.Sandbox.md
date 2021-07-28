@@ -6,7 +6,7 @@ The following Tesla middleware allows to run asynchronous, transactional tests o
 
 * you are developing an application that uses Ecto for database access,
 * and you have some kind of HTTP API that you'd like to use to drive an integration test suite (using Tesla as API client),
-* you would like to be able to use asynchronous, transactional tests using Ecto's [`Ecto.Adapters.SQL.Sandbox`](https://hexdocs.pm/ecto_sql/Ecto.Adapters.SQL.Sandbox.html)) in `:manual` mode
+* you would like to be able to use asynchronous, transactional tests using Ecto's [`Ecto.Adapters.SQL.Sandbox`](https://hexdocs.pm/ecto_sql/Ecto.Adapters.SQL.Sandbox.html) in `:manual` mode
 
 ## How this works
 
