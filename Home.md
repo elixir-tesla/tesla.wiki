@@ -14,3 +14,4 @@
 - [[Cookbook: Record and reply requests (tape, vcr)]]
 - [[Cookbook: Prometheus integration]]
 - [[Cookbook: Static response adapter]]
+- [[Cookbook: Concurrent, transactional tests with Phoenix.Ecto.SQL.Sandbox]]
