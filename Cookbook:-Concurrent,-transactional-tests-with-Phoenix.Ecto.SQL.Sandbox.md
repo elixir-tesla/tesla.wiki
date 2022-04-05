@@ -43,7 +43,7 @@ defmodule MyApp.TeslaSQLSandboxMiddleware do
         |> Phoenix.Ecto.SQL.Sandbox.encode_metadata()
       
       env
-      |> Tesla.put_header("user-agent", "#{user_agent} / #{encoded_metadata}")
+      |> Tesla.put_header("user-agent", "#{user_agent}/#{encoded_metadata}")
       |> Tesla.run(next)
     end
   else
