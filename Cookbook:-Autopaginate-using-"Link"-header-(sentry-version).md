@@ -2,6 +2,8 @@
 
 This showcases a recursive middleware that handles pagination through Sentry's specific implementation of the `Link` header which contains indication whether the next page contains results in a `results=true/false` attribute.
 
+It makes new requests from within the middleware to browse all available pages.
+
 https://docs.sentry.io/api/pagination/
 
 ```elixir
