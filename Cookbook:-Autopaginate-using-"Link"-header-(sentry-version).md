@@ -4,7 +4,7 @@ This showcases a recursive middleware that handles pagination through Sentry's s
 
 https://docs.sentry.io/api/pagination/
 
-```
+```elixir
 defmodule SentryPaginate do
   @behaviour Tesla.Middleware
 
